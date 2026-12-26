@@ -1,4 +1,9 @@
 let chartMetric="wpm";
+let ownText = "";
+try {
+  const t = localStorage.getItem("typespeed.custom");
+  if (t && t.trim().length >= 40) ownText = t;
+} catch {}
 const $ = (s) => document.querySelector(s),
   KEY = "typespeed.v1";
 let history = [],
@@ -96,7 +101,7 @@ function reset(focus = true) {
   started = null;
   lastInput = "";
   $("#hint").textContent = "Keep spaces between words. Backspace to fix mistakes.";
-  target = TS.prompt();
+  target = ownText || TS.prompt();
   $("#typing").disabled = false;
   $("#typing").value = "";
   $("#typing").maxLength = target.length;
@@ -154,6 +159,30 @@ document.querySelectorAll("[data-mode]").forEach(
       reset(false);
     }),
 );
+$("#ownText").value = ownText;
+function setOwn(text) {
+  ownText = text;
+  try {
+    if (text) localStorage.setItem("typespeed.custom", text);
+    else localStorage.removeItem("typespeed.custom");
+  } catch {}
+  $("#ownStatus").textContent = text
+    ? "Your own text is loaded. " + text.length + " characters."
+    : "Random words are back.";
+  reset();
+}
+$("#useOwn").onclick = () => {
+  const raw = $("#ownText").value.replace(/\s+/g, " ").trim();
+  if (raw.length < 40) {
+    $("#ownStatus").textContent = "Add at least 40 characters first.";
+    return;
+  }
+  setOwn(raw.slice(0, 1200));
+};
+$("#clearOwn").onclick = () => {
+  $("#ownText").value = "";
+  setOwn("");
+};
 $("#restart").onclick = () => reset();
 $("#again").onclick = () => reset();
 document.addEventListener("keydown", (e) => {

@@ -95,6 +95,16 @@
           </button>
         </div>
       </section>
+      <details class="own-text">
+        <summary>Practise your own text</summary>
+        <p>Paste a definition, a paragraph from your notes, or anything you want to type faster. It stays in this browser.</p>
+        <textarea id="ownText" rows="4" maxlength="1200" placeholder="Paste or type at least 40 characters."></textarea>
+        <div class="own-actions">
+          <button type="button" id="useOwn">Use this text</button>
+          <button type="button" class="text-button" id="clearOwn">Back to random words</button>
+        </div>
+        <span id="ownStatus" role="status"></span>
+      </details>
       <section id="result" class="result" hidden aria-live="polite">
         <div>
           <span class="eyebrow">RUN COMPLETE</span>

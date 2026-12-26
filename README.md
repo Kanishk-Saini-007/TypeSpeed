@@ -8,6 +8,7 @@ A focused typing speed test with a violet-and-cobalt speed-lab theme, oversized 
 
 ## Features
 - Random prompts drawn from a built-in bank of common English words.
+- Or practise your own text: paste a definition or a paragraph from your notes (40 characters or more) and the test uses it until you switch back to random words.
 - 30-second and 60-second modes. The clock starts with your first character.
 - Live correct-character WPM and accuracy, with a character-by-character prompt highlight.
 - Backspace to correct mistakes. Paste and drag-drop are disabled in the typing field.
